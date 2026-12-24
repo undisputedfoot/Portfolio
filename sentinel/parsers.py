@@ -1,8 +1,8 @@
 from __future__ import annotations
 import json, re
 from typing import Any
-SSH_RE=re.compile(r"^(?P<month>[A-Z][a-z]{2})\\s+(?P<day>\\d{1,2})\\s+(?P<time>\\d{2}:\\d{2}:\\d{2}).*?(?P<result>Failed password|Accepted password|Accepted publickey).*?for (?P<user>invalid user )?(?P<username>[\\w.@-]+) from (?P<ip>[0-9a-fA-F:.]+)")
-WEB_RE=re.compile(r'^(?P<ip>[0-9a-fA-F:.]+)\\s+\\S+\\s+\\S+\\s+\\[(?P<timestamp>[^]]+)\\]\\s+"(?P<method>[A-Z]+) (?P<path>\\S+) [^"]+" (?P<status>\\d{3})')
+SSH_RE=re.compile(r"^(?P<month>[A-Z][a-z]{2})\s+(?P<day>\d{1,2})\s+(?P<time>\d{2}:\d{2}:\d{2}).*?(?P<result>Failed password|Accepted password|Accepted publickey).*?for (?P<user>invalid user )?(?P<username>[\w.@-]+) from (?P<ip>[0-9a-fA-F:.]+)")
+WEB_RE=re.compile(r'^(?P<ip>[0-9a-fA-F:.]+)\s+\S+\s+\S+\s+\[(?P<timestamp>[^]]+)\]\s+"(?P<method>[A-Z]+) (?P<path>\S+) [^"]+" (?P<status>\d{3})')
 def _json_event(obj:dict[str,Any])->dict[str,Any]|None:
     kind=str(obj.get("type") or obj.get("event") or "").lower()
     ip=obj.get("source_ip") or obj.get("src_ip") or obj.get("ip")
