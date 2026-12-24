@@ -19,10 +19,9 @@ with st.sidebar:
 uploaded = st.file_uploader("Upload a log file", type=["log", "txt", "jsonl"])
 raw = uploaded.getvalue().decode("utf-8", errors="replace") if uploaded else ""
 if not uploaded:
-    raw = st.text_area("Or paste log lines", height=220, placeholder="Paste authorized SSH or web-server logs here…")
     if st.button("Load synthetic example"):
-        st.session_state["example_text"] = Path("sample_logs/auth.log").read_text(encoding="utf-8")
-    raw = st.session_state.get("example_text", raw)
+        st.session_state["log_input"] = Path("sample_logs/auth.log").read_text(encoding="utf-8")
+    raw = st.text_area("Or paste log lines", height=220, key="log_input", placeholder="Paste authorized SSH or web-server logs here…")
 if st.button("Analyze logs", type="primary", disabled=not raw.strip()):
     events, warnings = parse_log_text(raw)
     st.session_state["events"] = events
