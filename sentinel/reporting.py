@@ -10,6 +10,12 @@ CSV_FIELDS = [
 ]
 
 
+def _spreadsheet_safe(value: str) -> str:
+    if value.lstrip().startswith(("=", "+", "-", "@", "\t", "\r")):
+        return "'" + value
+    return value
+
+
 def export_findings_csv(findings: list[dict[str, Any]]) -> str:
     """Serialize findings as UTF-8-friendly CSV with list fields flattened."""
     buffer = io.StringIO(newline="")
@@ -17,7 +23,10 @@ def export_findings_csv(findings: list[dict[str, Any]]) -> str:
     writer.writeheader()
     for finding in findings:
         row = dict(finding)
-        row["evidence"] = " | ".join(str(item) for item in finding.get("evidence", []))
-        row["recommendations"] = " | ".join(str(item) for item in finding.get("recommendations", []))
+        row["evidence"] = _spreadsheet_safe(" | ".join(str(item) for item in finding.get("evidence", [])))
+        row["recommendations"] = _spreadsheet_safe(" | ".join(str(item) for item in finding.get("recommendations", [])))
+        for key, value in row.items():
+            if isinstance(value, str):
+                row[key] = _spreadsheet_safe(value)
         writer.writerow(row)
     return buffer.getvalue()
