@@ -61,14 +61,14 @@ def _within_window(events: list[dict[str, Any]], seconds: int) -> list[dict[str,
     return best
 
 
-def _success_after_failures(failures: list[dict[str, Any]], successes: list[dict[str, Any]], seconds: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def _success_after_failures(failures: list[dict[str, Any]], successes: list[dict[str, Any]], seconds: int, minimum_failures: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     dated_failures = [(stamp, event) for event in failures if (stamp := _parse_timestamp(event.get("timestamp"))) is not None]
     dated_successes = [(stamp, event) for event in successes if (stamp := _parse_timestamp(event.get("timestamp"))) is not None]
     if len(dated_failures) != len(failures) or len(dated_successes) != len(successes):
         return failures, successes
     for success_time, success_event in sorted(dated_successes, key=lambda item: item[0]):
         matched = [event for fail_time, event in dated_failures if timedelta(0) <= success_time - fail_time <= timedelta(seconds=seconds)]
-        if len(matched) >= DEFAULT_THRESHOLDS["ssh_failed_with_success"]:
+        if len(matched) >= minimum_failures:
             return matched, [success_event]
     return [], []
 
@@ -119,7 +119,7 @@ def analyze_events(
                 ],
             })
         matched_failures, matched_successes = _success_after_failures(
-            attempts, success.get(ip, []), configured_windows["ssh_success_seconds"]
+            attempts, success.get(ip, []), configured_windows["ssh_success_seconds"], configured["ssh_failed_with_success"]
         )
         if len(matched_failures) >= configured["ssh_failed_with_success"] and matched_successes:
             findings.append({
