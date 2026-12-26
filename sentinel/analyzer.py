@@ -44,6 +44,10 @@ def _parse_timestamp(value: str | None) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
+def _has_complete_timestamps(events: list[dict[str, Any]]) -> bool:
+    return bool(events) and all(_parse_timestamp(event.get("timestamp")) is not None for event in events)
+
+
 def _within_window(events: list[dict[str, Any]], seconds: int) -> list[dict[str, Any]]:
     """Return the densest timestamped event group within a rolling window."""
     dated = [(stamp, event) for event in events if (stamp := _parse_timestamp(event.get("timestamp"))) is not None]
@@ -103,6 +107,7 @@ def analyze_events(
 
     for ip, attempts in failed.items():
         burst = _within_window(attempts, configured_windows["ssh_failed_seconds"])
+        auth_mode = "rolling_window" if _has_complete_timestamps(attempts) else "count_fallback"
         if len(burst) >= configured["ssh_failed"]:
             findings.append({
                 "rule_id": "AUTH-001",
@@ -110,7 +115,8 @@ def analyze_events(
                 "severity": "High",
                 "confidence": "High",
                 "source": ip,
-                "description": f"{len(burst)} failed SSH authentication attempts were observed within the configured window.",
+                "description": (f"{len(burst)} failed SSH authentication attempts were observed within the configured window." if auth_mode == "rolling_window" else f"{len(burst)} failed SSH authentication attempts were observed; timestamps were incomplete, so this is a count-only fallback."),
+                "temporal_mode": auth_mode,
                 "evidence": [event.get("raw", "") for event in burst[:5]],
                 "recommendations": [
                     "Verify whether this source is expected to access the host.",
@@ -118,6 +124,7 @@ def analyze_events(
                     "Correlate with identity and endpoint telemetry before blocking the source.",
                 ],
             })
+        correlation_mode = "rolling_window" if _has_complete_timestamps(attempts + success.get(ip, [])) else "count_fallback"
         matched_failures, matched_successes = _success_after_failures(
             attempts, success.get(ip, []), configured_windows["ssh_success_seconds"], configured["ssh_failed_with_success"]
         )
@@ -128,7 +135,8 @@ def analyze_events(
                 "severity": "High",
                 "confidence": "Medium",
                 "source": ip,
-                "description": "A successful SSH login followed multiple failures from the same source within the configured correlation window.",
+                "description": ("A successful SSH login followed multiple failures from the same source within the configured correlation window." if correlation_mode == "rolling_window" else "A successful SSH login and multiple failures share a source; timestamps were incomplete, so event order and timing could not be verified."),
+                "temporal_mode": correlation_mode,
                 "evidence": [event.get("raw", "") for event in matched_failures[:3] + matched_successes[:1]],
                 "recommendations": [
                     "Confirm the login with the account owner and review session activity.",
@@ -159,6 +167,7 @@ def analyze_events(
             })
         errors = [event for event in requests if event.get("status") in {401, 403, 404}]
         error_burst = _within_window(errors, configured_windows["http_error_seconds"])
+        web_mode = "rolling_window" if _has_complete_timestamps(errors) else "count_fallback"
         if len(error_burst) >= configured["http_error_burst"]:
             counts = Counter(event.get("status") for event in error_burst)
             findings.append({
@@ -167,7 +176,8 @@ def analyze_events(
                 "severity": "Medium",
                 "confidence": "Medium",
                 "source": ip,
-                "description": f"{len(error_burst)} HTTP 401/403/404 responses were observed within the configured window.",
+                "description": (f"{len(error_burst)} HTTP 401/403/404 responses were observed within the configured window." if web_mode == "rolling_window" else f"{len(error_burst)} HTTP 401/403/404 responses were observed; timestamps were incomplete, so this is a count-only fallback."),
+                "temporal_mode": web_mode,
                 "evidence": [f"HTTP {status}: {count}" for status, count in sorted(counts.items())],
                 "recommendations": [
                     "Review request paths, user agents, and timestamps for scanning patterns.",
