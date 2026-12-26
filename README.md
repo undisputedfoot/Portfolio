@@ -10,6 +10,7 @@ SentinelAI turns common authentication and web-server logs into explainable secu
 - Accepts JSON Lines, common SSH authentication logs, and Apache/Nginx access logs.
 - Detects repeated failed logins, repeated failures and a successful login from the same source, suspicious web paths, and bursts of HTTP errors.
 - Assigns transparent severity and confidence levels, with evidence and recommended defensive next steps.
+- Exports findings as JSON or spreadsheet-safe CSV.
 - Optionally asks an OpenAI model to summarize structured findings. Raw log lines are not sent to the model.
 - Runs locally; no account or cloud service is required for core analysis.
 
