@@ -1,8 +1,499 @@
 [
-{"case_id":"ssh-brute-force-positive","events":[{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 1"},{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 2"},{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 3"},{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 4"},{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 5"}],"expected_rule_ids":["AUTH-001"]},
-{"case_id":"ssh-low-volume-negative","events":[{"type":"ssh_failed","source_ip":"198.51.100.11","raw":"failed 1"},{"type":"ssh_failed","source_ip":"198.51.100.11","raw":"failed 2"}],"expected_rule_ids":[]},
-{"case_id":"ssh-failures-and-success","events":[{"type":"ssh_failed","source_ip":"198.51.100.12","raw":"failed 1"},{"type":"ssh_failed","source_ip":"198.51.100.12","raw":"failed 2"},{"type":"ssh_failed","source_ip":"198.51.100.12","raw":"failed 3"},{"type":"ssh_success","source_ip":"198.51.100.12","raw":"accepted"}],"expected_rule_ids":["AUTH-002"]},
-{"case_id":"sensitive-web-path","events":[{"type":"http","source_ip":"203.0.113.20","path":"/.env","status":404,"raw":"GET /.env"}],"expected_rule_ids":["WEB-001"]},
-{"case_id":"http-error-burst","events":[{"type":"http","source_ip":"203.0.113.21","path":"/missing-0","status":404,"raw":"GET /missing-0"},{"type":"http","source_ip":"203.0.113.21","path":"/missing-1","status":404,"raw":"GET /missing-1"},{"type":"http","source_ip":"203.0.113.21","path":"/missing-2","status":404,"raw":"GET /missing-2"},{"type":"http","source_ip":"203.0.113.21","path":"/missing-3","status":404,"raw":"GET /missing-3"},{"type":"http","source_ip":"203.0.113.21","path":"/missing-4","status":404,"raw":"GET /missing-4"},{"type":"http","source_ip":"203.0.113.21","path":"/missing-5","status":404,"raw":"GET /missing-5"},{"type":"http","source_ip":"203.0.113.21","path":"/missing-6","status":404,"raw":"GET /missing-6"},{"type":"http","source_ip":"203.0.113.21","path":"/missing-7","status":404,"raw":"GET /missing-7"},{"type":"http","source_ip":"203.0.113.21","path":"/missing-8","status":404,"raw":"GET /missing-8"},{"type":"http","source_ip":"203.0.113.21","path":"/missing-9","status":404,"raw":"GET /missing-9"}],"expected_rule_ids":["WEB-002"]},
-{"case_id":"ordinary-web-traffic","events":[{"type":"http","source_ip":"203.0.113.22","path":"/","status":200,"raw":"GET /"}],"expected_rule_ids":[]}
+  {
+    "case_id": "ssh-brute-force-positive",
+    "events": [
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.10",
+        "raw": "failed 1"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.10",
+        "raw": "failed 2"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.10",
+        "raw": "failed 3"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.10",
+        "raw": "failed 4"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.10",
+        "raw": "failed 5"
+      }
+    ],
+    "expected_rule_ids": [
+      "AUTH-001"
+    ]
+  },
+  {
+    "case_id": "ssh-low-volume-negative",
+    "events": [
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.11",
+        "raw": "failed 1"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.11",
+        "raw": "failed 2"
+      }
+    ],
+    "expected_rule_ids": []
+  },
+  {
+    "case_id": "ssh-failures-and-success",
+    "events": [
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.12",
+        "raw": "failed 1"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.12",
+        "raw": "failed 2"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.12",
+        "raw": "failed 3"
+      },
+      {
+        "type": "ssh_success",
+        "source_ip": "198.51.100.12",
+        "raw": "accepted"
+      }
+    ],
+    "expected_rule_ids": [
+      "AUTH-002"
+    ]
+  },
+  {
+    "case_id": "sensitive-web-path",
+    "events": [
+      {
+        "type": "http",
+        "source_ip": "203.0.113.20",
+        "path": "/.env",
+        "status": 404,
+        "raw": "GET /.env"
+      }
+    ],
+    "expected_rule_ids": [
+      "WEB-001"
+    ]
+  },
+  {
+    "case_id": "http-error-burst",
+    "events": [
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-0",
+        "status": 404,
+        "raw": "GET /missing-0"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-1",
+        "status": 404,
+        "raw": "GET /missing-1"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-2",
+        "status": 404,
+        "raw": "GET /missing-2"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-3",
+        "status": 404,
+        "raw": "GET /missing-3"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-4",
+        "status": 404,
+        "raw": "GET /missing-4"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-5",
+        "status": 404,
+        "raw": "GET /missing-5"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-6",
+        "status": 404,
+        "raw": "GET /missing-6"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-7",
+        "status": 404,
+        "raw": "GET /missing-7"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-8",
+        "status": 404,
+        "raw": "GET /missing-8"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.21",
+        "path": "/missing-9",
+        "status": 404,
+        "raw": "GET /missing-9"
+      }
+    ],
+    "expected_rule_ids": [
+      "WEB-002"
+    ]
+  },
+  {
+    "case_id": "ordinary-web-traffic",
+    "events": [
+      {
+        "type": "http",
+        "source_ip": "203.0.113.22",
+        "path": "/",
+        "status": 200,
+        "raw": "GET /"
+      }
+    ],
+    "expected_rule_ids": []
+  },
+  {
+    "case_id": "ssh-burst-within-five-minutes",
+    "events": [
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.30",
+        "timestamp": "2026-12-26T10:00:00+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.30",
+        "timestamp": "2026-12-26T10:00:20+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.30",
+        "timestamp": "2026-12-26T10:00:40+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.30",
+        "timestamp": "2026-12-26T10:01:00+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.30",
+        "timestamp": "2026-12-26T10:01:20+00:00",
+        "raw": "Failed password"
+      }
+    ],
+    "expected_rule_ids": [
+      "AUTH-001"
+    ]
+  },
+  {
+    "case_id": "ssh-failures-spread-over-time",
+    "events": [
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.31",
+        "timestamp": "2026-12-26T10:00:00+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.31",
+        "timestamp": "2026-12-26T10:02:00+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.31",
+        "timestamp": "2026-12-26T10:04:00+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.31",
+        "timestamp": "2026-12-26T10:06:00+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.31",
+        "timestamp": "2026-12-26T10:08:00+00:00",
+        "raw": "Failed password"
+      }
+    ],
+    "expected_rule_ids": []
+  },
+  {
+    "case_id": "ssh-success-before-failures",
+    "events": [
+      {
+        "type": "ssh_success",
+        "source_ip": "198.51.100.32",
+        "timestamp": "2026-12-26T10:00:00+00:00",
+        "raw": "Accepted publickey"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.32",
+        "timestamp": "2026-12-26T10:00:30+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.32",
+        "timestamp": "2026-12-26T10:00:40+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.32",
+        "timestamp": "2026-12-26T10:00:50+00:00",
+        "raw": "Failed password"
+      }
+    ],
+    "expected_rule_ids": []
+  },
+  {
+    "case_id": "http-error-burst-within-five-minutes",
+    "events": [
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:00:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:00:20+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:00:40+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:01:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:01:20+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:01:40+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:02:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:02:20+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:02:40+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.30",
+        "timestamp": "2026-12-26T10:03:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      }
+    ],
+    "expected_rule_ids": [
+      "WEB-002"
+    ]
+  },
+  {
+    "case_id": "http-errors-spread-over-time",
+    "events": [
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:00:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:01:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:02:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:03:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:04:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:05:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:06:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:07:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:08:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      },
+      {
+        "type": "http",
+        "source_ip": "203.0.113.31",
+        "timestamp": "2026-12-26T10:09:00+00:00",
+        "status": 404,
+        "path": "/missing",
+        "raw": "GET /missing 404"
+      }
+    ],
+    "expected_rule_ids": []
+  },
+  {
+    "case_id": "ssh-failures-distributed-across-sources",
+    "events": [
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.40",
+        "timestamp": "2026-12-26T10:00:00+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.41",
+        "timestamp": "2026-12-26T10:00:10+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.42",
+        "timestamp": "2026-12-26T10:00:20+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.43",
+        "timestamp": "2026-12-26T10:00:30+00:00",
+        "raw": "Failed password"
+      },
+      {
+        "type": "ssh_failed",
+        "source_ip": "198.51.100.44",
+        "timestamp": "2026-12-26T10:00:40+00:00",
+        "raw": "Failed password"
+      }
+    ],
+    "expected_rule_ids": []
+  }
 ]
