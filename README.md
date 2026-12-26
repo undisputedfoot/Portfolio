@@ -52,7 +52,7 @@ See [SECURITY.md](SECURITY.md) and [docs/architecture.md](docs/architecture.md).
 
 ## Roadmap
 - [x] Configurable event-count thresholds
-- [ ] Configurable time windows and temporal correlation
+- [x] Configurable time windows and temporal correlation
 - [ ] Exportable JSON/CSV incident reports
 - [ ] Detection tuning and allowlists
 - [x] Small synthetic evaluation corpus with precision/recall measurements
