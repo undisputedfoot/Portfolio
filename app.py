@@ -4,7 +4,7 @@ from pathlib import Path
 import streamlit as st
 from dotenv import load_dotenv
 from sentinel.ai_explainer import explain_findings
-from sentinel.analyzer import DEFAULT_THRESHOLDS, analyze_events
+from sentinel.analyzer import DEFAULT_THRESHOLDS, DEFAULT_WINDOWS, analyze_events
 from sentinel.parsers import parse_log_text
 
 load_dotenv()
@@ -22,6 +22,12 @@ with st.sidebar:
         "ssh_failed_with_success": st.number_input("SSH failures with a success", min_value=1, value=DEFAULT_THRESHOLDS["ssh_failed_with_success"]),
         "http_error_burst": st.number_input("HTTP 401/403/404 errors", min_value=1, value=DEFAULT_THRESHOLDS["http_error_burst"]),
     }
+    st.subheader("Correlation windows (seconds)")
+    windows = {
+        "ssh_failed_seconds": st.number_input("SSH failure burst window", min_value=1, value=DEFAULT_WINDOWS["ssh_failed_seconds"]),
+        "ssh_success_seconds": st.number_input("SSH success correlation window", min_value=1, value=DEFAULT_WINDOWS["ssh_success_seconds"]),
+        "http_error_seconds": st.number_input("HTTP error burst window", min_value=1, value=DEFAULT_WINDOWS["http_error_seconds"]),
+    }
 uploaded = st.file_uploader("Upload a log file", type=["log", "txt", "jsonl"])
 raw = uploaded.getvalue().decode("utf-8", errors="replace") if uploaded else ""
 if not uploaded:
@@ -31,7 +37,7 @@ if not uploaded:
 if st.button("Analyze logs", type="primary", disabled=not raw.strip()):
     events, warnings = parse_log_text(raw)
     st.session_state["events"] = events
-    st.session_state["findings"] = analyze_events(events, thresholds)
+    st.session_state["findings"] = analyze_events(events, thresholds, windows)
     st.session_state["warnings"] = warnings
 if "findings" in st.session_state:
     findings, events = st.session_state["findings"], st.session_state["events"]
