@@ -31,7 +31,7 @@ pytest -q
 python evaluate.py
 ```
 
-The evaluation command runs a small, labeled synthetic corpus and reports per-rule and micro-averaged precision, recall, and F1. The corpus is a software regression aid, not evidence of real-world detection performance. Expand it with independently reviewed, representative data before drawing operational conclusions.
+The evaluation command runs a small, labeled synthetic corpus and reports per-rule and micro-averaged precision, recall, and F1. See [evaluation/README.md](evaluation/README.md) for methodology and limitations. The corpus is a software regression aid, not evidence of real-world detection performance. Expand it with independently reviewed, representative data before drawing operational conclusions.
 
 ### Configurable thresholds and time windows
 
@@ -53,7 +53,7 @@ See [SECURITY.md](SECURITY.md) and [docs/architecture.md](docs/architecture.md).
 ## Roadmap
 - [x] Configurable event-count thresholds
 - [x] Configurable time windows and temporal correlation
-- [ ] Exportable JSON/CSV incident reports
+- [x] Exportable JSON/CSV incident reports
 - [ ] Detection tuning and allowlists
 - [x] Small synthetic evaluation corpus with precision/recall measurements
 - [ ] Larger independently labeled evaluation corpus and analyst-reviewed error analysis
