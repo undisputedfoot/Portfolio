@@ -33,9 +33,9 @@ python evaluate.py
 
 The evaluation command runs a small, labeled synthetic corpus and reports per-rule and micro-averaged precision, recall, and F1. The corpus is a software regression aid, not evidence of real-world detection performance. Expand it with independently reviewed, representative data before drawing operational conclusions.
 
-### Configurable thresholds
+### Configurable thresholds and time windows
 
-`analyze_events(events, thresholds={...})` accepts positive-integer overrides for `ssh_failed`, `ssh_failed_with_success`, and `http_error_burst`. Defaults are 5, 3, and 10 events respectively. These are event-count thresholds, not time-windowed rates; tune them for your environment and treat findings as investigation leads.
+`analyze_events(events, thresholds={...}, windows={...})` accepts positive-integer overrides. Count defaults are 5 SSH failures, 3 SSH failures before a success, and 10 HTTP 401/403/404 responses. Rolling-window defaults are 300 seconds for SSH failure bursts, 600 seconds for SSH failure-to-success correlation, and 300 seconds for HTTP error bursts. ISO-8601 timestamps, Apache timestamps, and common OpenSSH syslog timestamps are supported. Syslog timestamps have no year or timezone; this prototype assigns the current UTC year and UTC timezone, so year-boundary and timezone interpretation require care. If any event in a source group lacks a parseable timestamp, the relevant detector falls back to aggregate counts. Treat findings as investigation leads.
 
 ## Detection coverage
 | Detection | Signal | Default severity |
