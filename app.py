@@ -55,7 +55,7 @@ if "findings" in st.session_state:
             for e in f["evidence"]: st.code(e)
             st.markdown("**Recommended defensive next steps**")
             for a in f["recommendations"]: st.write(f"- {a}")
-            st.caption(f'Rule: {f["rule_id"]} · Confidence: {f["confidence"]}')
+            st.caption(f'Rule: {f["rule_id"]} · Confidence: {f["confidence"]} · Mode: {f.get("temporal_mode", "not applicable")}')
     st.download_button("Download findings as JSON",json.dumps(findings,indent=2),file_name="sentinelai-findings.json",mime="application/json")
     if findings:
         st.subheader("Optional AI explanation")
