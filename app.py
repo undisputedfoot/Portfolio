@@ -4,7 +4,7 @@ from pathlib import Path
 import streamlit as st
 from dotenv import load_dotenv
 from sentinel.ai_explainer import explain_findings
-from sentinel.analyzer import analyze_events
+from sentinel.analyzer import DEFAULT_THRESHOLDS, analyze_events
 from sentinel.parsers import parse_log_text
 
 load_dotenv()
@@ -16,6 +16,12 @@ with st.sidebar:
     st.write("Analyze authentication and web-server logs locally using transparent detection rules.")
     st.info("Core analysis runs locally. Optional AI summaries send structured findings only—not raw log lines.")
     st.caption("Prototype: validate findings before taking action.")
+    st.subheader("Detection thresholds")
+    thresholds = {
+        "ssh_failed": st.number_input("SSH failed logins", min_value=1, value=DEFAULT_THRESHOLDS["ssh_failed"]),
+        "ssh_failed_with_success": st.number_input("SSH failures with a success", min_value=1, value=DEFAULT_THRESHOLDS["ssh_failed_with_success"]),
+        "http_error_burst": st.number_input("HTTP 401/403/404 errors", min_value=1, value=DEFAULT_THRESHOLDS["http_error_burst"]),
+    }
 uploaded = st.file_uploader("Upload a log file", type=["log", "txt", "jsonl"])
 raw = uploaded.getvalue().decode("utf-8", errors="replace") if uploaded else ""
 if not uploaded:
@@ -25,7 +31,7 @@ if not uploaded:
 if st.button("Analyze logs", type="primary", disabled=not raw.strip()):
     events, warnings = parse_log_text(raw)
     st.session_state["events"] = events
-    st.session_state["findings"] = analyze_events(events)
+    st.session_state["findings"] = analyze_events(events, thresholds)
     st.session_state["warnings"] = warnings
 if "findings" in st.session_state:
     findings, events = st.session_state["findings"], st.session_state["events"]
