@@ -1,0 +1,8 @@
+[
+{"case_id":"ssh-brute-force-positive","events":[{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 1"},{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 2"},{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 3"},{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 4"},{"type":"ssh_failed","source_ip":"198.51.100.10","raw":"failed 5"}],"expected_rule_ids":["AUTH-001"]},
+{"case_id":"ssh-low-volume-negative","events":[{"type":"ssh_failed","source_ip":"198.51.100.11","raw":"failed 1"},{"type":"ssh_failed","source_ip":"198.51.100.11","raw":"failed 2"}],"expected_rule_ids":[]},
+{"case_id":"ssh-failures-and-success","events":[{"type":"ssh_failed","source_ip":"198.51.100.12","raw":"failed 1"},{"type":"ssh_failed","source_ip":"198.51.100.12","raw":"failed 2"},{"type":"ssh_failed","source_ip":"198.51.100.12","raw":"failed 3"},{"type":"ssh_success","source_ip":"198.51.100.12","raw":"accepted"}],"expected_rule_ids":["AUTH-002"]},
+{"case_id":"sensitive-web-path","events":[{"type":"http","source_ip":"203.0.113.20","path":"/.env","status":404,"raw":"GET /.env"}],"expected_rule_ids":["WEB-001"]},
+{"case_id":"http-error-burst","events":[{"type":"http","source_ip":"203.0.113.21","path":"/missing","status":404,"raw":"GET /missing"}],"expected_rule_ids":["WEB-002"]},
+{"case_id":"ordinary-web-traffic","events":[{"type":"http","source_ip":"203.0.113.22","path":"/","status":200,"raw":"GET /"}],"expected_rule_ids":[]}
+]
