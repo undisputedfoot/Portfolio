@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from sentinel.ai_explainer import explain_findings
 from sentinel.analyzer import DEFAULT_THRESHOLDS, DEFAULT_WINDOWS, analyze_events
 from sentinel.parsers import parse_log_text
+from sentinel.reporting import export_findings_csv
 
 load_dotenv()
 st.set_page_config(page_title="SentinelAI", page_icon="🛡️", layout="wide")
@@ -57,6 +58,7 @@ if "findings" in st.session_state:
             for a in f["recommendations"]: st.write(f"- {a}")
             st.caption(f'Rule: {f["rule_id"]} · Confidence: {f["confidence"]} · Mode: {f.get("temporal_mode", "not applicable")}')
     st.download_button("Download findings as JSON",json.dumps(findings,indent=2),file_name="sentinelai-findings.json",mime="application/json")
+    st.download_button("Download findings as CSV",export_findings_csv(findings),file_name="sentinelai-findings.csv",mime="text/csv")
     if findings:
         st.subheader("Optional AI explanation")
         if os.getenv("OPENAI_API_KEY"):
