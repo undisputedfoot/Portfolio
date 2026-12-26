@@ -17,3 +17,8 @@ def test_csv_export_includes_headers_and_flattens_lists():
 def test_csv_export_handles_empty_findings():
     csv_text = export_findings_csv([])
     assert csv_text.startswith("rule_id,title,severity")
+
+
+def test_csv_export_neutralizes_spreadsheet_formulas():
+    csv_text = export_findings_csv([{"title": "=HYPERLINK(\"https://example.invalid\")"}])
+    assert "'=HYPERLINK" in csv_text
