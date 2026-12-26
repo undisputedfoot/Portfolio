@@ -5,7 +5,8 @@ Log file / pasted text
   -> sentinel.parsers (JSONL, OpenSSH auth, Apache/Nginx access)
   -> normalized events with timestamps when available
   -> sentinel.analyzer (AUTH-001, AUTH-002, WEB-001, WEB-002)
-  -> JSON findings export / optional AI explanation
+  -> JSON / spreadsheet-safe CSV findings export
+  -> optional AI explanation
   -> sentinel.evaluation (labeled synthetic regression corpus)
 ```
 
