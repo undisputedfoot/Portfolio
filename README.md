@@ -25,10 +25,17 @@ Open the local URL printed by Streamlit, then upload a `.log`, `.txt`, or `.json
 ## Optional AI summaries
 Copy `.env.example` to `.env`, add your API key, and optionally set `OPENAI_MODEL`. AI summaries are optional; deterministic analysis works without an API key. Only structured finding summaries are sent for AI explanation, not uploaded log lines. Never upload secrets, credentials, tokens, or personal data.
 
-## Tests
+## Tests and evaluation
 ```bash
 pytest -q
+python evaluate.py
 ```
+
+The evaluation command runs a small, labeled synthetic corpus and reports per-rule and micro-averaged precision, recall, and F1. The corpus is a software regression aid, not evidence of real-world detection performance. Expand it with independently reviewed, representative data before drawing operational conclusions.
+
+### Configurable thresholds
+
+`analyze_events(events, thresholds={...})` accepts positive-integer overrides for `ssh_failed`, `ssh_failed_with_success`, and `http_error_burst`. Defaults are 5, 3, and 10 events respectively. These are event-count thresholds, not time-windowed rates; tune them for your environment and treat findings as investigation leads.
 
 ## Detection coverage
 | Detection | Signal | Default severity |
@@ -44,10 +51,12 @@ This is a triage aid, not an intrusion-prevention system, forensic tool, or subs
 See [SECURITY.md](SECURITY.md) and [docs/architecture.md](docs/architecture.md).
 
 ## Roadmap
-- [ ] Configurable time windows and thresholds
+- [x] Configurable event-count thresholds
+- [ ] Configurable time windows and temporal correlation
 - [ ] Exportable JSON/CSV incident reports
 - [ ] Detection tuning and allowlists
-- [ ] Evaluation corpus with precision/recall measurements
+- [x] Small synthetic evaluation corpus with precision/recall measurements
+- [ ] Larger independently labeled evaluation corpus and analyst-reviewed error analysis
 - [ ] Optional integrations with common log collectors
 
 ## Fellowship portfolio note
