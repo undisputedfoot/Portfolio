@@ -21,7 +21,8 @@ def test_ssh_burst_inside_window_is_detected():
         {"type": "ssh_failed", "source_ip": "192.0.2.41", "timestamp": _stamp(i * 20), "raw": "failed"}
         for i in range(5)
     ]
-    assert any(item["rule_id"] == "AUTH-001" for item in analyze_events(events))
+    findings = analyze_events(events)
+    assert any(item["rule_id"] == "AUTH-001" and item["temporal_mode"] == "rolling_window" for item in findings)
 
 
 def test_success_must_follow_failures_inside_correlation_window():
@@ -30,7 +31,8 @@ def test_success_must_follow_failures_inside_correlation_window():
         for i in range(3)
     ]
     success = {"type": "ssh_success", "source_ip": "192.0.2.42", "timestamp": _stamp(40), "raw": "accepted"}
-    assert any(item["rule_id"] == "AUTH-002" for item in analyze_events(failures + [success]))
+    findings = analyze_events(failures + [success])
+    assert any(item["rule_id"] == "AUTH-002" and item["temporal_mode"] == "rolling_window" for item in findings)
 
 
 def test_success_before_failures_is_not_correlated():
@@ -55,3 +57,14 @@ def test_ssh_parser_preserves_timestamp():
     events, warnings = parse_log_text(line)
     assert not warnings
     assert events[0]["timestamp"] == "Dec 24 10:00:00"
+
+
+def test_missing_timestamps_are_reported_as_count_fallback():
+    events = [
+        {"type": "ssh_failed", "source_ip": "192.0.2.45", "raw": "failed"}
+        for _ in range(5)
+    ]
+    findings = analyze_events(events)
+    finding = next(item for item in findings if item["rule_id"] == "AUTH-001")
+    assert finding["temporal_mode"] == "count_fallback"
+    assert "timestamps were incomplete" in finding["description"]
